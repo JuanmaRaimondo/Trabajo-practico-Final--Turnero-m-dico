@@ -12,6 +12,7 @@ public class MapperConfig
         {
             config.CreateMap<Medico, MedicoDto>();
             config.CreateMap<Paciente, PacienteDto>();
+            //config.CreateMap<Turno, TurnoDto>;
         });
         return mappingConfig;
     }
