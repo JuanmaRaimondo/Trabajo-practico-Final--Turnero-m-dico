@@ -1,0 +1,59 @@
+@model TurnoDetalleDto
+@{
+    ViewData["Title"] = "Detalle del turno";
+}
+
+<h1>Turno #@Model.Id <partial name="_EstadoBadge" model="Model.Estado" /></h1>
+<partial name="_Mensajes" />
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.FechaHora.ToString("dddd dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Horario</dt>
+    <dd class="col-sm-9">@Model.FechaHora.ToString("HH:mm") a @Model.FechaHoraFin.ToString("HH:mm") (@Model.DuracionMinutos min)</dd>
+
+    <dt class="col-sm-3">Médico</dt>
+    <dd class="col-sm-9">@Model.MedicoNombreCompleto (@Model.Especialidad)</dd>
+
+    <dt class="col-sm-3">Paciente</dt>
+    <dd class="col-sm-9">@Model.PacienteNombreCompleto</dd>
+
+    <dt class="col-sm-3">Obra social</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Obrasocial) ? "Particular" : Model.Obrasocial)</dd>
+
+    <dt class="col-sm-3">Motivo</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Motivo) ? "-" : Model.Motivo)</dd>
+</dl>
+
+<div class="d-flex flex-wrap gap-2">
+    @if (Model.Estado == EstadoTurno.Reservado)
+    {
+        <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar / Reprogramar</a>
+
+        <form asp-action="CambiarEstado" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="estado" value="@EstadoTurno.Atendido" />
+            <button type="submit" class="btn btn-success">Marcar atendido</button>
+        </form>
+
+        <form asp-action="CambiarEstado" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="estado" value="@EstadoTurno.Ausente" />
+            <button type="submit" class="btn btn-warning">Marcar ausente</button>
+        </form>
+
+        <form asp-action="CambiarEstado" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="estado" value="@EstadoTurno.Cancelado" />
+            <button type="submit" class="btn btn-outline-secondary">Cancelar turno</button>
+        </form>
+    }
+
+    @if (Model.Estado != EstadoTurno.Atendido)
+    {
+        <a asp-action="Eliminar" asp-route-id="@Model.Id" class="btn btn-outline-danger">Eliminar</a>
+    }
+
+    <a asp-action="Index" class="btn btn-link">Volver al listado</a>
+</div>

@@ -1,0 +1,28 @@
+@model TurnoDetalleDto
+@{
+    ViewData["Title"] = "Eliminar turno";
+}
+
+<h1>Eliminar turno</h1>
+<partial name="_Mensajes" />
+
+<div class="alert alert-warning">
+    ¿Seguro que querés eliminar este turno? Si solo querés liberar el horario, conviene <strong>cancelarlo</strong> y así queda registrado.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Fecha y hora</dt>
+    <dd class="col-sm-9">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Médico</dt>
+    <dd class="col-sm-9">@Model.MedicoNombreCompleto</dd>
+    <dt class="col-sm-3">Paciente</dt>
+    <dd class="col-sm-9">@Model.PacienteNombreCompleto</dd>
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9"><partial name="_EstadoBadge" model="Model.Estado" /></dd>
+</dl>
+
+<form asp-action="Eliminar" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-secondary">Volver</a>
+</form>

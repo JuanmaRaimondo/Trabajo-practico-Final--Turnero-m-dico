@@ -1,0 +1,12 @@
+@model EstadoTurno
+@{
+    var clase = Model switch
+    {
+        EstadoTurno.Reservado => "bg-primary",
+        EstadoTurno.Atendido => "bg-success",
+        EstadoTurno.Cancelado => "bg-secondary",
+        EstadoTurno.Ausente => "bg-warning text-dark",
+        _ => "bg-light text-dark"
+    };
+}
+<span class="badge @clase">@Model</span>

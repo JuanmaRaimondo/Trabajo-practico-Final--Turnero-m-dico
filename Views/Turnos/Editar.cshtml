@@ -1,0 +1,58 @@
+@model TurnoEditarDto
+@{
+    ViewData["Title"] = "Editar turno";
+}
+
+<h1>Editar turno #@Model.Id</h1>
+<partial name="_Mensajes" />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Editar" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="MedicoId" class="form-label"></label>
+                <select asp-for="MedicoId" asp-items="(SelectList)ViewBag.Medicos" class="form-select">
+                    <option value="0">-- Seleccioná un médico --</option>
+                </select>
+                <span asp-validation-for="MedicoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PacienteId" class="form-label"></label>
+                <select asp-for="PacienteId" asp-items="(SelectList)ViewBag.Pacientes" class="form-select">
+                    <option value="0">-- Seleccioná un paciente --</option>
+                </select>
+                <span asp-validation-for="PacienteId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaHora" class="form-label"></label>
+                <input asp-for="FechaHora" class="form-control" />
+                <span asp-validation-for="FechaHora" class="text-danger"></span>
+                <div class="form-text">Lunes a sábado, de 08:00 a 20:00.</div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DuracionMinutos" class="form-label"></label>
+                <input asp-for="DuracionMinutos" class="form-control" />
+                <span asp-validation-for="DuracionMinutos" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Motivo" class="form-label"></label>
+                <textarea asp-for="Motivo" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Motivo" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

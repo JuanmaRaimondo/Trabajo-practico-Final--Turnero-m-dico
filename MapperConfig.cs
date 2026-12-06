@@ -1,6 +1,7 @@
 using AutoMapper;
 using trabajo_Final_turnero.Dtos;
 using trabajo_Final_turnero.Models;
+using trabajo_Final_turnero.Mappers;
 
 namespace trabajo_Final_turnero;
 
@@ -12,7 +13,7 @@ public class MapperConfig
         {
             config.CreateMap<Medico, MedicoDto>();
             config.CreateMap<Paciente, PacienteDto>();
-            //config.CreateMap<Turno, TurnoDto>;
+            config.AddProfile<TurnoMapperProfile>();
         });
         return mappingConfig;
     }
