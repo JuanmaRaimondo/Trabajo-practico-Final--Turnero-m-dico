@@ -2,6 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using trabajo_Final_turnero.Data;
 using trabajo_Final_turnero;
 using AutoMapper;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
