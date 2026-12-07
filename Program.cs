@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using trabajo_Final_turnero.Data;
 using trabajo_Final_turnero;
 using AutoMapper;
+using trabajo_Final_turnero.Repositorios;
+using trabajo_Final_turnero.Service;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +22,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddControllersWithViews();
 IMapper mapper = MapperConfig.RegisterMaps().CreateMapper();
 builder.Services.AddSingleton(mapper);
+
+// Módulo de Turnos
+builder.Services.AddScoped<ITurnoRepositorio, TurnoRepositorio>();
+builder.Services.AddScoped<ITurnoService, TurnoService>();
 
 var app = builder.Build();
 
