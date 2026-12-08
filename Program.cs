@@ -20,12 +20,18 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-IMapper mapper = MapperConfig.RegisterMaps().CreateMapper();
-builder.Services.AddSingleton(mapper);
+builder.Services.AddSingleton<IMapper>(serviceProvider =>
+    MapperConfig.RegisterMaps(serviceProvider.GetRequiredService<ILoggerFactory>()).CreateMapper());
 
 // Módulo de Turnos
 builder.Services.AddScoped<ITurnoRepositorio, TurnoRepositorio>();
 builder.Services.AddScoped<ITurnoService, TurnoService>();
+
+// Módulos de médicos y pacientes
+builder.Services.AddScoped<IMedicorepositorio, Medicorepositorio>();
+builder.Services.AddScoped<IPacienterepositorio, Pacienterepositorio>();
+builder.Services.AddScoped<IMedicoService, MedicoService>();
+builder.Services.AddScoped<IPacienteService, PacienteService>();
 
 var app = builder.Build();
 

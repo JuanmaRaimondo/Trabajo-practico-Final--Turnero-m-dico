@@ -1,0 +1,27 @@
+@model PacienteDto
+@{
+    ViewData["Title"] = "Detalle del paciente";
+}
+
+<h1>Paciente #@Model.Id</h1>
+<partial name="_Mensajes" />
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+
+    <dt class="col-sm-3">Apellido</dt>
+    <dd class="col-sm-9">@Model.Apellido</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Obra social</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Obrasocial) ? "Particular" : Model.Obrasocial)</dd>
+</dl>
+
+<div class="d-flex gap-2">
+    <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Eliminar" asp-route-id="@Model.Id" class="btn btn-outline-danger">Eliminar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</div>

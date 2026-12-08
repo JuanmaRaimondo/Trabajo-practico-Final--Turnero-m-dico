@@ -1,0 +1,21 @@
+@model MedicoDto
+@{
+    ViewData["Title"] = "Eliminar médico";
+}
+
+<h1>Eliminar médico</h1>
+
+<div class="alert alert-warning">
+    ¿Seguro que querés eliminar a <strong>@Model.Apellido, @Model.Nombre</strong>?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Especialidad</dt>
+    <dd class="col-sm-9">@Model.Especialidad</dd>
+</dl>
+
+<form asp-action="Eliminar" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-secondary">Cancelar</a>
+</form>

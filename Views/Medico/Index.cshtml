@@ -1,0 +1,44 @@
+@model IEnumerable<MedicoDto>
+@{
+    ViewData["Title"] = "Médicos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Médicos</h1>
+    <a asp-action="Crear" class="btn btn-primary">+ Nuevo médico</a>
+</div>
+
+<partial name="_Mensajes" />
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No hay médicos para mostrar.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Apellido</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var medico in Model)
+            {
+                <tr>
+                    <td>@medico.Apellido</td>
+                    <td>@medico.Nombre</td>
+                    <td>@medico.Especialidad</td>
+                    <td class="text-end">
+                        <a asp-action="Detalle" asp-route-id="@medico.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
+                        <a asp-action="Editar" asp-route-id="@medico.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a asp-action="Eliminar" asp-route-id="@medico.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
