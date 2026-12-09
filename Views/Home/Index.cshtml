@@ -1,8 +1,96 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model InicioViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    var cultura = new System.Globalization.CultureInfo("es-AR");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="tm-hero mb-4">
+    <div>
+        <p class="tm-hero-fecha mb-1">@DateTime.Today.ToString("dddd d 'de' MMMM", cultura)</p>
+        <h1 class="mb-2">Turnero Médico</h1>
+        <p class="tm-texto-suave mb-0">Gestioná médicos, pacientes y la agenda de turnos en un solo lugar.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Turnos" asp-action="Crear" class="btn btn-primary btn-lg">+ Nuevo turno</a>
+        <a asp-controller="Turnos" asp-action="Index" class="btn btn-outline-primary btn-lg">Ver agenda</a>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Turnos" asp-action="Index" asp-route-fecha="@DateTime.Today.ToString("yyyy-MM-dd")" class="tm-stat">
+            <span class="tm-stat-numero">@Model.TurnosDeHoy</span>
+            <span class="tm-stat-etiqueta">Turnos de hoy</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Turnos" asp-action="Index" class="tm-stat">
+            <span class="tm-stat-numero">@Model.TurnosPendientes</span>
+            <span class="tm-stat-etiqueta">Turnos pendientes</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Medico" asp-action="Index" class="tm-stat">
+            <span class="tm-stat-numero">@Model.CantidadMedicos</span>
+            <span class="tm-stat-etiqueta">Médicos</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Pacientes" asp-action="Index" class="tm-stat">
+            <span class="tm-stat-numero">@Model.CantidadPacientes</span>
+            <span class="tm-stat-etiqueta">Pacientes</span>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="tm-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Próximos turnos</h2>
+                <a asp-controller="Turnos" asp-action="Index" class="small">Ver todos</a>
+            </div>
+
+            @if (!Model.ProximosTurnos.Any())
+            {
+                <div class="tm-vacio">
+                    <p class="mb-2">No hay turnos pendientes.</p>
+                    <a asp-controller="Turnos" asp-action="Crear" class="btn btn-sm btn-primary">Reservar el primero</a>
+                </div>
+            }
+            else
+            {
+                <ul class="list-unstyled mb-0">
+                    @foreach (var t in Model.ProximosTurnos)
+                    {
+                        <li>
+                            <a asp-controller="Turnos" asp-action="Detalle" asp-route-id="@t.Id" class="tm-turno">
+                                <div class="tm-turno-fecha">
+                                    <span class="tm-turno-dia">@t.FechaHora.ToString("dd/MM")</span>
+                                    <span class="tm-turno-hora">@t.FechaHora.ToString("HH:mm")</span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">@t.PacienteNombreCompleto</div>
+                                    <div class="small tm-texto-suave">@t.MedicoNombreCompleto · @t.Especialidad</div>
+                                </div>
+                                <partial name="_EstadoBadge" model="t.Estado" />
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tm-card h-100">
+            <h2 class="h5 mb-3">Accesos rápidos</h2>
+            <div class="d-grid gap-2">
+                <a asp-controller="Turnos" asp-action="Crear" class="tm-acceso">Reservar un turno</a>
+                <a asp-controller="Medico" asp-action="Crear" class="tm-acceso">Cargar un médico</a>
+                <a asp-controller="Pacientes" asp-action="Crear" class="tm-acceso">Cargar un paciente</a>
+                <a asp-controller="Turnos" asp-action="Index" asp-route-fecha="@DateTime.Today.ToString("yyyy-MM-dd")" class="tm-acceso">Agenda de hoy</a>
+            </div>
+        </div>
+    </div>
 </div>
