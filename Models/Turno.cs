@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace trabajo_Final_turnero.Models;
 
 public class Turno
@@ -14,6 +16,7 @@ public class Turno
     public int DuracionMinutos { get; set; } = 30;
 
     public EstadoTurno Estado { get; set; } = EstadoTurno.Reservado;
+    [MaxLength(200)]
     public string? Motivo { get; set; }
 
     // Propiedad calculada: no se guarda en la base (ver Ignore en el DbContext).

@@ -12,8 +12,6 @@ public class TurnoConfiguracion : IEntityTypeConfiguration<Turno>
     {
         entity.Ignore(t => t.FechaHoraFin);
 
-        entity.Property(t => t.Motivo).HasMaxLength(200);
-
         // El estado se guarda como texto ("Reservado", "Cancelado"...) para que la tabla sea legible.
         entity.Property(t => t.Estado)
               .HasConversion<string>()
